@@ -309,6 +309,41 @@ body.dpopen { overflow: hidden; }
 .ed .evrow input[type=text], .ed .evrow input[type=url] { flex: 1; min-width: 0; width: auto; background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font: inherit; }
 .evrow .x { flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); cursor: pointer; }
 
+
+/* ===== v2 «читать легче» (27.11.2026): у каждой вкладки свой цвет, крупнее текст, фильтры и сравнение ===== */
+#tabs button[data-tab2=cal]{--c:#1f9e8f} #tabs button[data-tab2=charts]{--c:#3b7dd8} #tabs button[data-tab2=analysis]{--c:#c98418}
+#tabs button[data-tab2=cmp]{--c:#3a9a5a} #tabs button[data-tab2=entries]{--c:#d0517a}
+html[data-sec=cal]{--sec:#1f9e8f} html[data-sec=charts]{--sec:#3b7dd8} html[data-sec=analysis]{--sec:#c98418}
+html[data-sec=cmp]{--sec:#3a9a5a} html[data-sec=entries]{--sec:#d0517a}
+html[data-sec] body{--accent:var(--sec); --head:color-mix(in srgb, var(--sec) 13%, var(--panel))}
+.tabs button{box-shadow:inset 0 -3px 0 var(--c, transparent)}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+/* текст */
+.sub,.note{font-size:13px}
+.insight{font-size:14.5px;line-height:1.6;border-left:3px solid var(--accent)}
+.insight .ih{font-size:12px}
+#iSummary{font-size:15px;line-height:1.65}
+.themes{font-size:14px}
+/* фильтры: подписи яркие и жирные, кнопки крупнее, каждая строка отдельной плашкой */
+.filters{background:var(--panel2)}
+.f{font-size:13.5px;color:var(--fg)}
+.f > span:first-child{font-weight:600}
+.fmore .f{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)}
+.chip{font-size:13px;padding:5px 11px;background:var(--panel)}
+.chip.on{font-weight:600}
+.seg button{font-size:13px;padding:6px 11px;background:var(--panel)}
+/* сравнение: полосатые строки, понятная первая колонка, разница жирным */
+.cmp tr:nth-child(even) td{background:var(--panel2)}
+.cmp td:first-child{color:var(--fg);font-weight:500}
+.cmp td.up,.cmp td.down{font-weight:700}
+.cmp thead th{border-bottom:2px solid var(--accent);padding:8px}
+@media (max-width:700px){
+  .tabs button{box-shadow:none}
+  .tabs button.on{background:color-mix(in srgb, var(--c) 18%, transparent);color:var(--c)}
+  .tabs button .ti{filter:none}
+  .cmp{font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1621,6 +1656,7 @@ function buildTabs() {
   applyTabs();
 }
 function applyTabs() {
+  document.documentElement.dataset.sec = TAB;
   const empty = PUBLIC && !DAYS.length;
   document.getElementById('tabs').classList.toggle('hide', empty);
   document.querySelectorAll('#tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.tab2 === TAB); b.setAttribute('aria-current', b.dataset.tab2 === TAB ? 'page' : 'false'); });
