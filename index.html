@@ -344,6 +344,74 @@ select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)
   .tabs button .ti{filter:none}
   .cmp{font-size:13.5px}
 }
+
+/* ===== v3 «спокойнее для глаз» (30.11.2026): палитра как в каталоге кино, плитки, крупный месяц, меньше текста ===== */
+:root, [data-theme=dark] { --bg:#13131b; --panel:#1b1b25; --panel2:#23232f; --line:#2f2f3e; --fg:#e9e9f1; --muted:#9496a8; --empty:#20202b; }
+body{font-size:14.5px}
+.wrap{gap:18px}
+.card{border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 rgba(255,255,255,.02),0 6px 24px rgba(0,0,0,.12)}
+.card > h2{margin:-16px -18px 14px;padding:13px 18px 12px 15px;border-radius:16px 16px 0 0;display:flex;align-items:center;gap:8px}
+/* шапка: заголовок слева, цифры-таблетки справа */
+header{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}
+header .topbar{display:contents}
+header #title{grid-column:1}
+header .settings{grid-column:2;justify-self:end}
+header .actions.pub{grid-column:1/-1;margin-top:0!important}
+header .kpis{grid-column:1/-1;margin-top:0}
+.kpi{border-radius:999px;padding:5px 13px;background:var(--panel)}
+.kpi b{font-size:15.5px}
+#main{display:flex;flex-direction:column;gap:18px}
+/* ⓘ вместо постоянных пояснений */
+.ibtn{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:0}
+.ibtn:hover,.ibtn.on{color:var(--accent);border-color:var(--accent)}
+.sub.subhid{display:none}
+/* фильтры: одна строка — период, поиск, «ещё» */
+.filters{gap:10px 12px;padding:10px 14px}
+#fToggle{display:inline-block}
+.filters:not(.open) .fmore{display:none}
+.filters.open .fmore{display:flex;flex-wrap:wrap;gap:8px 10px;width:100%}
+.fsearch{flex:1 1 200px}
+.fsearch input[type=search]{width:100%;border-radius:10px;padding:8px 12px}
+.fcount{font-size:12px;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px;font-weight:600}
+.seg{border-radius:10px}
+#fQuick{border:0;gap:4px;background:none;overflow:visible}
+#fQuick button{border-radius:9px;border:1px solid var(--line)}
+/* выводы: виден главный, остальное по кнопке */
+.insight{border-radius:10px}
+.insight.more:not(.open) li:not(:first-child),.insight.more:not(.open) .hint{display:none}
+.insight ul{padding-left:16px}
+.insmore{margin-top:6px;background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.insmore:hover{text-decoration:underline}
+/* календарь: крупный месяц */
+.calmode{display:flex;justify-content:flex-end;margin:-4px 0 6px}
+#cal.big{display:flex;justify-content:center}
+#cal.big .grid{gap:8px}
+#cal.big .wd{font-size:12px;height:18px;font-weight:600}
+#cal .cell{border-radius:8px}
+#cal.big .cell{border-radius:12px}
+.cell .dnum{display:none}
+#cal.one .cell.day .dnum{display:block;position:absolute;top:3px;left:5px;font-size:10px;font-weight:700;color:rgba(255,255,255,.85);line-height:1}
+#cal.big .cell.day .dnum{font-size:11.5px;top:5px;left:7px}
+#cal.big .cell.none span{font-size:12px}
+#cal.one .cell.moodonly .dnum{color:var(--muted)}
+.calnav{max-width:640px;margin-left:auto;margin-right:auto}
+.legend{justify-content:center}
+@media (max-width:700px){.calmode{display:none}}
+/* записи: плитки как в каталоге */
+.elist.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.elist.tiles .ei{flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel2);transition:transform .12s,box-shadow .12s}
+.elist.tiles .ei:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.28);background:var(--panel2)}
+.etop{position:relative;height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,color-mix(in srgb,var(--rc,var(--muted)) 34%,var(--panel2)),var(--panel2))}
+.etop img{width:100%;height:100%;object-fit:cover;display:block}
+.ebig{font-size:54px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.ebadge{position:absolute;top:9px;right:9px;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.elist.tiles .eb{padding:11px 13px 13px}
+.elist.tiles .et{font-size:14.5px}
+.elist.tiles .ex{-webkit-line-clamp:3;font-size:13px;color:color-mix(in srgb,var(--fg) 82%,var(--muted))}
+@media (max-width:640px){.elist.tiles{grid-template-columns:1fr 1fr;gap:10px}.etop{height:92px}.ebig{font-size:42px}.elist.tiles .ex{-webkit-line-clamp:2}}
+@media (max-width:640px){header .kpis{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}header .kpis::-webkit-scrollbar{display:none}.kpi{white-space:nowrap;flex:none}}
+/* светлые темы: тень мягче */
+[data-theme=light] .card,[data-theme=warm] .card{box-shadow:0 1px 3px rgba(0,0,0,.05)}
 </style>
 </head>
 <body>
@@ -383,29 +451,20 @@ select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)
   <nav class="tabs hide" id="tabs" aria-label="Разделы"></nav>
 
   <div id="main">
-  <section class="card" id="otd" data-tab="cal"><h2 data-t="hOtd">🕰️ В этот день</h2><p class="sub" id="otdSub" data-t="otdSub">Что было ровно год назад. Нажми, чтобы открыть запись.</p><div id="otdList"></div></section>
   <section class="card filters" id="filters" data-tab="cal charts analysis entries">
     <div class="f"><span data-t="fQuickL">Быстро</span> <span class="seg" id="fQuick"></span></div>
-    <button class="btn" id="fToggle" data-t="fMoreBtn">⚙️ Ещё фильтры</button>
+    <div class="f fsearch"><input type="search" id="fQ" data-tp="fSearchP" placeholder="🔍 слово из записи…" aria-label="Поиск"></div>
+    <button class="btn" id="fToggle" data-t="fMoreBtn">⚙️ Ещё фильтры</button><span class="fcount" id="fCount"></span>
     <div class="fmore">
     <div class="f"><span data-t="fPeriod">Период</span> <select id="fFrom"></select> — <select id="fTo"></select></div>
     <div class="f"><span data-t="fRate">Оценка</span> <select id="fMin"></select> — <select id="fMax"></select></div>
     <div class="f"><span data-t="fKindL">Записи</span> <span class="seg" id="fKind"><button data-k="all" class="on" data-t="kAll">все</button><button data-k="text" data-t="kText">с текстом</button><button data-k="rate" data-t="kRate">только оценка</button></span></div>
-    <div class="f"><span data-t="fSearch">Поиск</span> <input type="search" id="fQ" data-tp="fSearchP" placeholder="слово из записи…"></div>
     <div class="f"><span data-t="fMoodL">Настроение</span> <span class="chips" id="fMood"></span></div>
     <button class="btn" id="fReset" data-t="fReset">Сбросить</button>
     </div>
   </section>
 
   <section class="card" id="summary" data-tab="analysis"><h2 data-t="hSummary">🧭 Коротко о выбранном периоде</h2><p class="sub" data-t="sSummary">Собирается автоматически из оценок, настроений и текста. Меняется вместе с фильтрами.</p><div id="iSummary"></div><p class="note" data-t="nSummary">Это статистика по твоим записям, а не диагноз. Она подсвечивает закономерности: выводы делаешь ты.</p></section>
-
-  <section class="card" id="heat" data-tab="cal">
-    <h2 data-t="hHeat">🟩 Год одной полосой</h2>
-    <div class="hrow"><p class="sub" style="margin:0;flex:1 1 240px" id="heatSub">Каждый квадратик — день, цвет — оценка. Как активность на GitHub: видно серии, провалы и пропуски.</p><span class="seg" id="hYears"></span></div>
-    <div class="heatwrap"><div id="cHeat"></div></div>
-    <div class="heatlegend" id="hLegend"></div>
-    <div class="insight" id="iHeat"></div>
-  </section>
 
   <section class="card" id="compare" data-tab="cmp">
     <h2 data-t="hCmp">⚖️ Сравнение двух периодов</h2>
@@ -421,6 +480,7 @@ select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)
   <section class="card" id="calendar" data-tab="cal">
     <h2 data-t="hCal">📅 Календарь дней</h2>
     <p class="sub" id="calSub">Наведи на день — увидишь запись. Нажми — откроется страница дня. Точка в углу — есть текст.</p>
+    <div class="calmode"><span class="seg" id="calMode"><button data-m="month">🗓️ Месяц</button><button data-m="all">▦ Все месяцы</button></span></div>
     <div class="calnav" id="calNav"><button class="btn" id="calPrev" data-tt="prevM" aria-label="Предыдущий месяц">◀</button><div style="text-align:center"><b id="calName"></b><div class="cnt" id="calCnt"></div></div><button class="btn" id="calNext" data-tt="nextM" aria-label="Следующий месяц">▶</button></div>
     <div class="legend">
       <span><i style="background:var(--ok)"></i>7–10</span><span><i style="background:var(--warn)"></i>4–6</span><span><i style="background:var(--bad)"></i>1–3</span>
@@ -429,6 +489,16 @@ select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)
     <div class="months" id="cal"></div>
     <div class="calfoot"><span class="f"><span data-t="printL">🖨️ Итог месяца одной страницей:</span> <select id="pMonth"></select></span><button class="btn" id="bPrint" data-t="bPrint">Сохранить PDF / распечатать</button></div>
   </section>
+
+  <section class="card" id="heat" data-tab="cal">
+    <h2 data-t="hHeat">🟩 Год одной полосой</h2>
+    <div class="hrow"><p class="sub" style="margin:0;flex:1 1 240px" id="heatSub">Каждый квадратик — день, цвет — оценка. Как активность на GitHub: видно серии, провалы и пропуски.</p><span class="seg" id="hYears"></span></div>
+    <div class="heatwrap"><div id="cHeat"></div></div>
+    <div class="heatlegend" id="hLegend"></div>
+    <div class="insight" id="iHeat"></div>
+  </section>
+
+  <section class="card" id="otd" data-tab="cal"><h2 data-t="hOtd">🕰️ В этот день</h2><p class="sub" id="otdSub" data-t="otdSub">Что было ровно год назад. Нажми, чтобы открыть запись.</p><div id="otdList"></div></section>
 
 
   <section class="card" data-tab="charts">
@@ -461,7 +531,7 @@ select,input[type=search]{font-size:14px;padding:6px 9px;background:var(--panel)
 
   <section class="card" id="entries" data-tab="entries">
     <h2 data-t="hEntries">📝 Все записи</h2>
-    <p class="sub" id="entSub"></p>
+    <div class="hrow"><p class="sub" id="entSub" style="margin:0;flex:1 1 260px"></p><span class="seg" id="entView"><button data-v="tiles">▦ Плитки</button><button data-v="list">☰ Список</button></span></div>
     <div class="elist" id="entList"></div>
     <div class="emore" id="entMore"></div>
   </section>
@@ -914,7 +984,7 @@ function paintLightbox() {
 lbox.onclick = closeLightbox;
 
 // ---------- календарь ----------
-const CAL = { ym: null, follow: false };
+const CAL = { ym: null, follow: false, mode: lsGet('dn-calmode') === 'all' ? 'all' : 'month' };
 const isNarrow = () => window.innerWidth < 700;
 (function swipe() {
   const el = document.getElementById('cal'); let x0 = null, y0 = null;
@@ -932,8 +1002,10 @@ function renderCalendar() {
   const key = d3.utcFormat('%Y-%m-%d');
   // какие месяцы показываем (совсем пустые пропускаем, если месяцев много)
   const shown = months.filter((m) => { const ym = key(m).slice(0, 7); return DAYS.some((d) => d.date.startsWith(ym)) || months.length <= 3 || (PUBLIC && ym === TODAY_YM); });
-  const one = isNarrow() && shown.length > 0;
-  cal.classList.toggle('one', one);
+  const one = (isNarrow() || CAL.mode === 'month') && shown.length > 0;
+  cal.classList.toggle('one', one); cal.classList.toggle('big', one && !isNarrow());
+  calMode.querySelectorAll('button').forEach((b) => { b.classList.toggle('on', b.dataset.m === CAL.mode); b.onclick = () => { CAL.mode = b.dataset.m; lsSet('dn-calmode', CAL.mode); renderCalendar(); }; });
+  calMode.querySelector('[data-m=month]').textContent = L('🗓️ Месяц', '🗓️ Місяць', '🗓️ Month'); calMode.querySelector('[data-m=all]').textContent = L('▦ Все месяцы', '▦ Усі місяці', '▦ All months');
   document.getElementById('calNav').style.display = one ? 'flex' : 'none';
   let toDraw = shown;
   if (one) {
@@ -952,7 +1024,7 @@ function renderCalendar() {
     calNext.onclick = () => { CAL.ym = yms[Math.min(yms.length - 1, i + 1)]; renderCalendar(); };
   }
   const W = cal.clientWidth || 800;
-  const c = one ? Math.max(34, Math.min(56, Math.floor((W - 6 * 5) / 7))) : Math.max(22, Math.min(32, Math.floor((Math.min(W, 280) - 18) / 7)));
+  const c = one ? Math.max(34, Math.min(isNarrow() ? 56 : 84, Math.floor((W - 6 * 8) / 7))) : Math.max(22, Math.min(32, Math.floor((Math.min(W, 280) - 18) / 7)));
   cal.style.setProperty('--c', c + 'px');
   toDraw.forEach((m) => {
     const ym = key(m).slice(0, 7);
@@ -974,6 +1046,7 @@ function renderCalendar() {
         if (d.rate != null) e.style.background = colorOf(d.rate);
         const em = d.emoji || MOOD_EMOJI[d.mood] || '•'; e.textContent = (typeof Intl !== 'undefined' && Intl.Segmenter) ? ([...new Intl.Segmenter().segment(em)][0] || {segment: em}).segment : em;
         if (d.text) { const dot = document.createElement('i'); dot.className = 'dot'; e.append(dot); }
+        const num = document.createElement('small'); num.className = 'dnum'; num.textContent = day.getUTCDate(); e.append(num);
         e.onmouseenter = (ev) => showTip(ev, d); e.onmousemove = moveTip; e.onmouseleave = hideTip;
         e.onclick = () => openDay(d, list.length && match(d) ? list : DAYS);
       }
@@ -1161,6 +1234,7 @@ const signed = (v) => (v >= 0 ? '+' : '−') + f1(Math.abs(v));
 const POS_MOODS = new Set(['Приятное', 'Спокойное', 'Благодарное']);
 const NEG_MOODS = new Set(['Уставшее', 'Разочарование', 'Грустное', 'Неприятное']);
 const REST_THEMES = ['sleep', 'films', 'games', 'reading', 'sport', 'food', 'people'];
+const INS_OPEN = new Set();
 function putInsight(id, lines, hint) {
   const el = document.getElementById(id); if (!el) return; el.replaceChildren();
   lines = lines.filter(Boolean);
@@ -1170,6 +1244,15 @@ function putInsight(id, lines, hint) {
   const ul = document.createElement('ul'); lines.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
   el.append(h, ul);
   if (hint) { const p = document.createElement('div'); p.className = 'hint'; p.textContent = '💡 ' + hint; el.append(p); }
+  // v3: показываем только главный вывод, остальное — по кнопке
+  const extra = lines.length - 1 + (hint ? 1 : 0);
+  el.classList.toggle('more', extra > 0); el.classList.toggle('open', INS_OPEN.has(id));
+  if (extra > 0) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'insmore';
+    const upd = () => (b.textContent = el.classList.contains('open') ? L('Свернуть ▴', 'Згорнути ▴', 'Less ▴') : L(`Подробнее (${extra}) ▾`, `Детальніше (${extra}) ▾`, `More (${extra}) ▾`));
+    b.onclick = () => { el.classList.toggle('open'); el.classList.contains('open') ? INS_OPEN.add(id) : INS_OPEN.delete(id); upd(); };
+    upd(); el.append(b);
+  }
 }
 const verdict = (v) => (v >= 7 ? L('хороший уровень', 'добрий рівень', 'a good level') : v >= 5.5 ? L('середина, скорее норм', 'середина, радше норм', 'middling, mostly fine') : v >= 4 ? L('ниже середины', 'нижче середини', 'below the middle') : L('тяжёлый уровень', 'важкий рівень', 'a hard level'));
 
@@ -1669,11 +1752,14 @@ function setTab(k) {
 }
 
 // ---------- 📝 лента записей ----------
-const ENT = { n: 30, key: '' };
+const ENT = { n: 30, key: '', view: lsGet('dn-entview') === 'list' ? 'list' : 'tiles' };
 function renderEntries(list) {
   const box = document.getElementById('entList'), more = document.getElementById('entMore'); box.replaceChildren(); more.replaceChildren();
   const key = JSON.stringify([F.from, F.to, F.range, F.rmin, F.rmax, [...F.moods], F.kind, F.q]); if (key !== ENT.key) { ENT.key = key; ENT.n = 30; }
   const all = list.slice().sort((a, b) => d3.descending(a.date, b.date));
+  box.classList.toggle('tiles', ENT.view === 'tiles');
+  entView.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x.dataset.v === ENT.view); x.onclick = () => { ENT.view = x.dataset.v; lsSet('dn-entview', ENT.view); renderEntries(DAYS.filter(match)); }; });
+  entView.querySelector('[data-v=tiles]').textContent = L('▦ Плитки', '▦ Плитки', '▦ Tiles'); entView.querySelector('[data-v=list]').textContent = L('☰ Список', '☰ Список', '☰ List');
   document.getElementById('entSub').textContent = all.length ? L(`${dn(all.length)} под фильтры сверху, новые первыми. Нажми на запись — откроется страница дня.`, `${dn(all.length)} під фільтри зверху, нові першими. Натисни на запис — відкриється сторінка дня.`, `${dn(all.length)} matching the filters above, newest first. Tap an entry to open its page.`) : L('Под эти фильтры записей нет.', 'Під ці фільтри записів немає.', 'No entries match these filters.');
   all.slice(0, ENT.n).forEach((d) => {
     const r = document.createElement('div'); r.className = 'ei'; if (d.rate != null) r.style.borderLeftColor = colorOf(d.rate);
@@ -1687,9 +1773,35 @@ function renderEntries(list) {
     b.append(t, m, x); r.append(e, b);
     if (d.photo || ph) { const im = document.createElement('img'); im.className = 'eph'; im.src = dayPhotos(d)[0]; im.alt = ''; im.loading = 'lazy'; r.append(im); }
     r.onclick = () => openDay(d, all.slice().reverse());
+    if (ENT.view === 'tiles') {
+      // плитка: сверху картинка дня (фото или большой смайлик), значок оценки в углу
+      const top = document.createElement('div'); top.className = 'etop';
+      if (d.rate != null) top.style.setProperty('--rc', colorOf(d.rate));
+      const ph0 = dayPhotos(d)[0];
+      if (ph0) { const im = document.createElement('img'); im.src = ph0; im.alt = ''; im.loading = 'lazy'; top.append(im); } else { const big = document.createElement('span'); big.className = 'ebig'; big.textContent = e.textContent; top.append(big); }
+      if (d.rate != null) { const bd = document.createElement('span'); bd.className = 'ebadge'; bd.style.background = colorOf(d.rate); bd.textContent = d.rate; top.append(bd); }
+      t.querySelector('.pill')?.remove(); r.style.borderLeftColor = '';
+      r.replaceChildren(top, b);
+    }
     box.append(r);
   });
   if (all.length > ENT.n) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = L(`Показать ещё (${all.length - ENT.n})`, `Показати ще (${all.length - ENT.n})`, `Show more (${all.length - ENT.n})`); b.onclick = () => { ENT.n += 30; renderEntries(DAYS.filter(match)); }; more.append(b); }
+}
+
+// ---------- v3: счётчик фильтров и ⓘ вместо длинных пояснений ----------
+function markFilters() {
+  const n = (F.rmin > 1 || F.rmax < 10 ? 1 : 0) + (F.moods.size ? 1 : 0) + (F.kind !== 'all' ? 1 : 0);
+  const c = document.getElementById('fCount'); c.textContent = n ? L(`активно: ${n}`, `активно: ${n}`, `active: ${n}`) : ''; c.style.display = n ? '' : 'none';
+}
+function addInfoBtns() {
+  document.querySelectorAll('#main .card > h2').forEach((h) => {
+    const sub = h.parentElement.querySelector(':scope > .sub, :scope > .hrow > .sub');
+    if (!sub || sub.id === 'entSub' || sub.id === 'otdSub' || h.querySelector('.ibtn')) return;
+    sub.classList.add('subhid');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ibtn'; b.textContent = 'ⓘ'; b.title = L('Что это за блок', 'Що це за блок', 'What is this');
+    b.onclick = (ev) => { ev.stopPropagation(); sub.classList.toggle('subhid'); b.classList.toggle('on'); };
+    h.append(b);
+  });
 }
 
 // ---------- общий рендер ----------
@@ -1700,7 +1812,7 @@ function render() {
   document.getElementById('welcome').classList.toggle('hide', !empty);
   applyTabs();
   if (empty) { kpis.replaceChildren(); return; }
-  renderKpis(list);
+  renderKpis(list); markFilters();
   renderHeat(list); renderCompare(); renderCalendar(); renderWeeks(list); renderMonths(list); renderSport(list); renderMoods(list); renderWeekday(list); renderThemes(list); renderWords(list); renderInsights(list); renderEntries(list);
   if (dayIsOpen()) renderDayPage();
   if (!DP.booted && DAYS.length) { DP.booted = true; openFromHash(); }
@@ -2078,7 +2190,7 @@ function applyTexts() {
   } else {
     document.getElementById('foot').textContent = `Собрано ${DATA.built} из файлов папки «дневник». Картинки дня, отмеченные ✱ в заметках, поставил Claude. Работает без интернета.`;
   }
-  edPhotoBtn.textContent = PHOTO_BTN(); buildTabs();
+  edPhotoBtn.textContent = PHOTO_BTN(); buildTabs(); addInfoBtns();
   fToggle.textContent = filters.classList.contains('open') ? L('✕ Скрыть фильтры', '✕ Сховати фільтри', '✕ Hide filters') : L(...ST.fMoreBtn);
 }
 fToggle.onclick = () => { filters.classList.toggle('open'); applyTexts(); };
