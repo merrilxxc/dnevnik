@@ -412,6 +412,54 @@ header .kpis{grid-column:1/-1;margin-top:0}
 @media (max-width:640px){header .kpis{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}header .kpis::-webkit-scrollbar{display:none}.kpi{white-space:nowrap;flex:none}}
 /* светлые темы: тень мягче */
 [data-theme=light] .card,[data-theme=warm] .card{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+
+/* ===== v4 ===== */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.kpi { background: none; border: 0; border-radius: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); }
+.kpi b { font-size: 19px; margin: 0; color: var(--fg); line-height: 1.2; overflow-wrap: anywhere; }
+.kpi span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi:nth-child(4) { border-left: 0; } .kpi:nth-child(n+4) { border-top: 1px solid var(--line); } .kpi b { font-size: 16px; } .kpi { padding: 8px 10px; font-size: 11px; } }
+header.hero { padding: 16px; border-radius: 16px; background-size: cover; background-position: center; }
+header.hero #title { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+header.hero .kpis { background: color-mix(in srgb, var(--panel) 88%, transparent); }
+html.acc #tabs button { --c: var(--sec); }
+.fab { position: fixed; right: 22px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 45; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.28); transition: transform .2s, opacity .2s; }
+.fab:hover { filter: brightness(1.08); }
+.fab.away { transform: translateY(120px); opacity: 0; pointer-events: none; }
+.fab.fabhide { display: none; }
+.wrap { padding-bottom: 96px; }
+#tabs button[data-tab2=more]{--c:#d0517a} html[data-sec=more]{--sec:#d0517a}
+@media (max-width: 700px) { .fab { right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); width: 52px; height: 52px; } .wrap { padding-bottom: 150px; } }
+.dmenu { position: absolute; z-index: 60; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25); display: flex; flex-direction: column; min-width: 190px; }
+.dmenu.hide { display: none; }
+.dmenu .dmh { font-size: 12px; color: var(--muted); padding: 4px 8px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.dmenu button { background: none; border: 0; color: var(--fg); font: inherit; font-size: 15px; text-align: left; padding: 10px 10px; border-radius: 8px; cursor: pointer; }
+.dmenu button:hover { background: var(--panel2); }
+.chsw { padding: 8px; }
+.chsw .seg { display: flex; flex-wrap: wrap; border: 0; gap: 6px; overflow: visible; }
+.chsw .seg button { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+@media (max-width: 640px) { .chsw .seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .chsw .seg button { flex: 0 0 auto; } }
+.chhide { display: none !important; }
+#filters { order: 0; } #look { order: 1; } #aiCard { order: 2; } #compare { order: 3; } #entries { order: 4; }
+.lookrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 0; }
+.lookrow + .lookrow { border-top: 1px solid var(--line); }
+.lookrow > .lb { min-width: 200px; color: var(--muted); }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.swb { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; background: var(--panel2); color: var(--fg); font: inherit; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.swb.wide { width: 74px; border-radius: 10px; }
+.swb.txt { width: auto; padding: 0 12px; border-radius: 999px; }
+.swb.on { border-color: var(--fg); box-shadow: 0 0 0 2px var(--accent); }
+.swb.own input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.ordl { display: flex; flex-direction: column; gap: 6px; flex: 1 1 240px; }
+.ordr { display: flex; align-items: center; gap: 6px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.ordr span { flex: 1; }
+.aibar { margin-top: 6px; }
+.aibox { margin-top: 8px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.aibox textarea { width: 100%; }
+#aiKey { background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+.aisub { margin: 0 0 10px; color: var(--muted); }
+.aierr { color: var(--bad); font-size: 13px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -424,14 +472,9 @@ header .kpis{grid-column:1/-1;margin-top:0}
         <select id="themeSel" aria-label="Тема"></select>
       </div>
     </div>
-    <div class="actions pub hide" style="margin-top:8px">
-      <button class="btn primary" id="bAdd" data-t="bAdd">＋ Записать день</button>
-      <button class="btn" id="bExport" data-t="bExport" data-tt="bExportT" title="Скачать файл со всеми записями">💾 Сохранить копию</button>
-      <button class="btn" id="bImport" data-t="bImport" data-tt="bImportT" title="Загрузить записи из файла-копии">📂 Загрузить копию</button>
-      <input type="file" id="fileImport" accept=".json,application/json" class="hide">
-    </div>
-    <div class="kpis" id="kpis"></div>
+    <div class="kpis" id="kpis" data-tab="cal"></div>
   </header>
+  <button class="fab pub hide" id="bAdd" type="button" aria-label="Записать день" title="Записать день">＋</button>
 
   <div id="banners" style="display:flex;flex-direction:column;gap:8px"></div>
 
@@ -451,7 +494,7 @@ header .kpis{grid-column:1/-1;margin-top:0}
   <nav class="tabs hide" id="tabs" aria-label="Разделы"></nav>
 
   <div id="main">
-  <section class="card filters" id="filters" data-tab="cal charts analysis entries">
+  <section class="card filters" id="filters" data-tab="cal charts analysis more">
     <div class="f"><span data-t="fQuickL">Быстро</span> <span class="seg" id="fQuick"></span></div>
     <div class="f fsearch"><input type="search" id="fQ" data-tp="fSearchP" placeholder="🔍 слово из записи…" aria-label="Поиск"></div>
     <button class="btn" id="fToggle" data-t="fMoreBtn">⚙️ Ещё фильтры</button><span class="fcount" id="fCount"></span>
@@ -466,7 +509,21 @@ header .kpis{grid-column:1/-1;margin-top:0}
 
   <section class="card" id="summary" data-tab="analysis"><h2 data-t="hSummary">🧭 Коротко о выбранном периоде</h2><p class="sub" data-t="sSummary">Собирается автоматически из оценок, настроений и текста. Меняется вместе с фильтрами.</p><div id="iSummary"></div><p class="note" data-t="nSummary">Это статистика по твоим записям, а не диагноз. Она подсвечивает закономерности: выводы делаешь ты.</p></section>
 
-  <section class="card" id="compare" data-tab="cmp">
+  <section class="card" id="look" data-tab="more">
+    <h2 id="lookH">🎨 Оформление</h2>
+    <div class="lookrow"><span class="lb" id="lookAccL">Цвет акцента</span><div class="sw" id="lookAcc"></div></div>
+    <div class="lookrow"><span class="lb" id="lookHeadL">Шапка</span><div class="sw" id="lookHead"></div><input type="file" id="lookImg" accept="image/*" class="hide"></div>
+    <div class="lookrow"><span class="lb" id="lookOrdL">Порядок блоков в календаре</span><div id="lookOrd" class="ordl"></div></div>
+  </section>
+
+  <section class="card" id="aiCard" data-tab="more">
+    <h2 id="aiH">✨ Кнопка «Структурировать»</h2>
+    <p class="aisub" id="aiSub"></p>
+    <div class="actions"><input type="password" id="aiKey" autocomplete="off" style="flex:1 1 260px;min-width:0"><button class="btn primary" type="button" id="aiSave"></button><button class="btn" type="button" id="aiDel"></button></div>
+    <p class="sub" id="aiState" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card" id="compare" data-tab="more">
     <h2 data-t="hCmp">⚖️ Сравнение двух периодов</h2>
     <p class="sub" data-t="sCmp">Например, ноябрь прошлого года против этого. Цифры рядом и разница. Фильтры сверху здесь не действуют.</p>
     <div class="cmpctl">
@@ -490,6 +547,8 @@ header .kpis{grid-column:1/-1;margin-top:0}
     <div class="calfoot"><span class="f"><span data-t="printL">🖨️ Итог месяца одной страницей:</span> <select id="pMonth"></select></span><button class="btn" id="bPrint" data-t="bPrint">Сохранить PDF / распечатать</button></div>
   </section>
 
+  <section class="card" id="otd" data-tab="cal"><h2 data-t="hOtd">🕰️ В этот день</h2><p class="sub" id="otdSub" data-t="otdSub">Что было ровно год назад. Нажми, чтобы открыть запись.</p><div id="otdList"></div></section>
+
   <section class="card" id="heat" data-tab="cal">
     <h2 data-t="hHeat">🟩 Год одной полосой</h2>
     <div class="hrow"><p class="sub" style="margin:0;flex:1 1 240px" id="heatSub">Каждый квадратик — день, цвет — оценка. Как активность на GitHub: видно серии, провалы и пропуски.</p><span class="seg" id="hYears"></span></div>
@@ -498,24 +557,19 @@ header .kpis{grid-column:1/-1;margin-top:0}
     <div class="insight" id="iHeat"></div>
   </section>
 
-  <section class="card" id="otd" data-tab="cal"><h2 data-t="hOtd">🕰️ В этот день</h2><p class="sub" id="otdSub" data-t="otdSub">Что было ровно год назад. Нажми, чтобы открыть запись.</p><div id="otdList"></div></section>
 
 
-  <section class="card" data-tab="charts">
+  <section class="card chsw" id="chSw" data-tab="charts"><span class="seg" id="chSeg"></span></section>
+
+  <section class="card" data-tab="charts" data-ch="weeks">
     <h2 data-t="hWeeks">📊 Средняя оценка по неделям</h2>
     <p class="sub" data-t="sWeeks">Один столбик — одна неделя с записями (пустые недели пропущены, «⋯» — большой перерыв). Высота — средняя оценка, цвет — по твоей шкале.</p>
     <div id="cWeeks"></div><div class="insight" id="iWeeks"></div>
   </section>
-
-  <div class="two" data-tab="charts">
-    <section class="card"><h2 data-t="hMonths">🗓️ Средняя оценка по месяцам</h2><p class="sub" data-t="sMonths">Под столбиком — сколько дней с оценкой.</p><div id="cMonths"></div><div class="insight" id="iMonths"></div></section>
-    <section class="card"><h2 data-t="hSport">🏃 Спорт и учёба по месяцам</h2><p class="sub" data-t="sSport">Средние баллы из 5.</p><div id="cSport"></div><div class="insight" id="iSport"></div></section>
-  </div>
-
-  <div class="two" data-tab="charts">
-    <section class="card"><h2 data-t="hMoods">🎭 Настроения</h2><p class="sub" data-t="sMoods">Сколько дней с каждым настроением и средняя оценка таких дней.</p><div id="cMoods"></div><div class="insight" id="iMoods"></div></section>
-    <section class="card"><h2 data-t="hWd">📆 Дни недели</h2><p class="sub" data-t="sWd">Какой день недели в среднем лучше.</p><div id="cWeekday"></div><div class="insight" id="iWeekday"></div></section>
-  </div>
+  <section class="card" data-tab="charts" data-ch="months"><h2 data-t="hMonths">🗓️ Средняя оценка по месяцам</h2><p class="sub" data-t="sMonths">Под столбиком — сколько дней с оценкой.</p><div id="cMonths"></div><div class="insight" id="iMonths"></div></section>
+  <section class="card" data-tab="charts" data-ch="sport"><h2 data-t="hSport">🏃 Спорт и учёба по месяцам</h2><p class="sub" data-t="sSport">Средние баллы из 5.</p><div id="cSport"></div><div class="insight" id="iSport"></div></section>
+  <section class="card" data-tab="charts" data-ch="moods"><h2 data-t="hMoods">🎭 Настроения</h2><p class="sub" data-t="sMoods">Сколько дней с каждым настроением и средняя оценка таких дней.</p><div id="cMoods"></div><div class="insight" id="iMoods"></div></section>
+  <section class="card" data-tab="charts" data-ch="wd"><h2 data-t="hWd">📆 Дни недели</h2><p class="sub" data-t="sWd">Какой день недели в среднем лучше.</p><div id="cWeekday"></div><div class="insight" id="iWeekday"></div></section>
 
   <section class="card" data-tab="analysis">
     <h2 data-t="hThemes">🧠 Анализ текста: о чём дни и как они оцениваются</h2>
@@ -529,7 +583,7 @@ header .kpis{grid-column:1/-1;margin-top:0}
     <div class="words" id="cWords"></div><div class="insight" id="iWords"></div>
   </section>
 
-  <section class="card" id="entries" data-tab="entries">
+  <section class="card" id="entries" data-tab="more">
     <h2 data-t="hEntries">📝 Все записи</h2>
     <div class="hrow"><p class="sub" id="entSub" style="margin:0;flex:1 1 260px"></p><span class="seg" id="entView"><button data-v="tiles">▦ Плитки</button><button data-v="list">☰ Список</button></span></div>
     <div class="elist" id="entList"></div>
@@ -538,18 +592,24 @@ header .kpis{grid-column:1/-1;margin-top:0}
 
   </div><!-- /main -->
 
-  <section class="card help pub hide" id="help" data-tab="entries">
+
+  <section class="card help pub hide" id="about" data-tab="more">
+    <h2 data-t="hProt">🛡️ Защита записей</h2>
+    <p data-t="prot1">Записи живут в этом браузере. Если очистить данные браузера — они сотрутся. Включи автосохранение: копия будет обновляться сама после каждой записи.</p>
+    <div class="prot" id="prot"></div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn" id="bExport" data-t="bExport" data-tt="bExportT" title="Скачать файл со всеми записями">💾 Сохранить копию</button>
+      <button class="btn" id="bImport" data-t="bImport" data-tt="bImportT" title="Загрузить записи из файла-копии">📂 Загрузить копию</button>
+      <input type="file" id="fileImport" accept=".json,application/json" class="hide">
+    </div>
+    <p class="sub" style="margin-top:8px" data-t="prot2">На телефоне удобно добавить страницу на главный экран (меню браузера → «Добавить на главный экран»): откроется как приложение и работает без интернета.</p>
+  </section>
+
+  <section class="card help pub hide" id="help" data-tab="more">
     <h2 data-t="hHelp">💛 Если тяжело</h2>
     <p data-t="help1">Подсказки на этой странице — просто статистика по твоим записям, а не диагноз и не совет врача.</p>
     <p data-t="help2">Если долго плохо, пусто или страшно — не держи это в себе. Напиши или позвони кому-то из близких. В Украине круглосуточно и бесплатно отвечают на линии <b>Lifeline Ukraine — 7333</b> (<a href="https://lifelineukraine.com" target="_blank" rel="noopener">lifelineukraine.com</a>). Если есть угроза жизни — звони <b>112</b>.</p>
     <p data-t="help3">В другой стране телефоны помощи можно найти на <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
-  </section>
-
-  <section class="card help pub hide" id="about" data-tab="entries">
-    <h2 data-t="hProt">🛡️ Защита записей</h2>
-    <p data-t="prot1">Записи живут в этом браузере. Если очистить данные браузера — они сотрутся. Включи автосохранение: копия будет обновляться сама после каждой записи.</p>
-    <div class="prot" id="prot"></div>
-    <p class="sub" style="margin-top:8px" data-t="prot2">На телефоне удобно добавить страницу на главный экран (меню браузера → «Добавить на главный экран»): откроется как приложение и работает без интернета.</p>
   </section>
 
   <p class="foot" id="foot"></p>
@@ -565,6 +625,10 @@ header .kpis{grid-column:1/-1;margin-top:0}
   <div class="edrow">
     <div style="flex:1;min-width:160px"><label class="lb" for="edDate" data-t="edDateL">Дата</label><input type="date" id="edDate" required></div>
   </div>
+  <div><label class="lb" for="edText" data-t="edTextL">Что было, что запомнилось</label><textarea id="edText" data-tp="edTextP" placeholder="Пара строк — уже отлично. Можно и без текста."></textarea>
+    <div class="actions aibar"><button type="button" class="btn" id="edAi">✨ Структурировать</button><button type="button" class="btn hide" id="edAiUndo">↶ Вернуть как было</button></div>
+    <div class="aibox hide" id="edAiBox"></div>
+  </div>
   <div><label class="lb" data-t="edRateL">Оценка дня (1 — ужасно, 10 — отлично)</label><div class="rates" id="edRates"></div></div>
   <div><label class="lb" data-t="fMoodL">Настроение</label><div class="chips" id="edMoods"></div></div>
   <div><label class="lb" data-t="edEmojiL">Картинка дня</label><div class="emojis" id="edEmojis"></div>
@@ -573,7 +637,6 @@ header .kpis{grid-column:1/-1;margin-top:0}
     <div><label class="lb" data-t="edSportL">Спорт / движение (0–5)</label><span class="seg" id="edSport"></span></div>
     <div><label class="lb" data-t="edStudyL">Учёба / развитие (0–5)</label><span class="seg" id="edStudy"></span></div>
   </div>
-  <div><label class="lb" for="edText" data-t="edTextL">Что было, что запомнилось</label><textarea id="edText" data-tp="edTextP" placeholder="Пара строк — уже отлично. Можно и без текста."></textarea></div>
   <div><label class="lb" data-t="edPhotoL">Фото дня</label>
     <div class="actions"><button type="button" class="btn" id="edPhotoBtn">📷 Выбрать фото</button><button type="button" class="btn hide" id="edPhotoDel" data-t="edPhotoDel">Убрать фото</button></div>
     <input type="file" id="edPhoto" accept="image/*" class="hide"><img id="edPhotoPrev" class="phprev hide" alt="">
@@ -815,6 +878,8 @@ const match = (d) => {
 const tip = document.getElementById('tip');
 const NOTEXT = () => L('Текста нет — только настроение и оценка.', 'Тексту немає — лише настрій та оцінка.', 'No text — just the mood and score.');
 function showTip(ev, d) {
+  if (window.matchMedia && matchMedia('(hover: none)').matches) return;
+  if (document.querySelector('.dmenu:not(.hide)')) return;
   tip.replaceChildren();
   const a = document.createElement('div'); a.className = 't1'; a.textContent = `${d.emoji || ''} ${fdate(d.t)}${d.rate != null ? ' — ' + L('оценка', 'оцінка', 'score') + ' ' + d.rate + '/10' : ''}`;
   const b = document.createElement('div'); b.className = 't2'; b.textContent = `${d.mood_raw || '—'} · ${L('спорт', 'спорт', 'sport')} ${d.sport ?? '—'}/5 · ${L('учёба', 'навчання', 'study')} ${d.study ?? '—'}/5`;
@@ -1048,7 +1113,7 @@ function renderCalendar() {
         if (d.text) { const dot = document.createElement('i'); dot.className = 'dot'; e.append(dot); }
         const num = document.createElement('small'); num.className = 'dnum'; num.textContent = day.getUTCDate(); e.append(num);
         e.onmouseenter = (ev) => showTip(ev, d); e.onmousemove = moveTip; e.onmouseleave = hideTip;
-        e.onclick = () => openDay(d, list.length && match(d) ? list : DAYS);
+        e.onclick = (ev) => dayMenu(ev, d, list.length && match(d) ? list : DAYS);
       }
       g.append(e);
     });
@@ -1223,7 +1288,7 @@ function renderKpis(list) {
     [f1(mean(rated.map((d) => d.rate))), L('средняя оценка', 'середня оцінка', 'average score')], [rated.filter((d) => d.rate >= 9).length, L('дней на 9–10', 'днів на 9–10', 'days at 9–10')],
     [byM.length ? (LANG === 'en' ? monthName(byM[0][0]) : monthName(byM[0][0]).toLowerCase()) : '—', L('лучший месяц', 'найкращий місяць', 'best month')],
   ];
-  kpis.replaceChildren(...items.map(([v, t]) => { const e = document.createElement('span'); e.className = 'kpi'; const b = document.createElement('b'); b.textContent = v; e.append(b, t); return e; }));
+  kpis.replaceChildren(...items.map(([v, t]) => { const e = document.createElement('div'); e.className = 'kpi'; const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = t; e.append(b, s); return e; }));
 }
 
 // ---------- авто-анализ (текст под графиками) ----------
@@ -1726,7 +1791,7 @@ function printMonth(ym) {
 }
 
 // ---------- 🗂️ вкладки ----------
-const TABS = [['cal', '📅', 'Календарь', 'Календар', 'Calendar'], ['charts', '📊', 'Графики', 'Графіки', 'Charts'], ['analysis', '🧠', 'Анализ', 'Аналіз', 'Insights'], ['cmp', '⚖️', 'Сравнение', 'Порівняння', 'Compare'], ['entries', '📝', 'Записи', 'Записи', 'Entries']];
+const TABS = [['cal', '📅', 'Календарь', 'Календар', 'Calendar'], ['charts', '📊', 'Графики', 'Графіки', 'Charts'], ['analysis', '🧠', 'Анализ', 'Аналіз', 'Insights'], ['more', '☰', 'Ещё', 'Ще', 'More']];
 let TAB = (() => { const t = lsGet('dn-tab'); return TABS.some((x) => x[0] === t) ? t : 'cal'; })();
 function buildTabs() {
   const nav = document.getElementById('tabs'); nav.setAttribute('aria-label', L('Разделы', 'Розділи', 'Sections'));
@@ -1744,6 +1809,11 @@ function applyTabs() {
   document.getElementById('tabs').classList.toggle('hide', empty);
   document.querySelectorAll('#tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.tab2 === TAB); b.setAttribute('aria-current', b.dataset.tab2 === TAB ? 'page' : 'false'); });
   document.querySelectorAll('[data-tab]').forEach((e) => e.classList.toggle('tabhide', !(e.dataset.tab.split(' ').includes(TAB) || (empty && !e.closest('#main')))));
+  // v4: на календаре фильтры показываем, только если какой-то включён
+  if (TAB === 'cal' && !filtersActive()) document.getElementById('filters').classList.add('tabhide');
+  if (empty) document.getElementById('kpis').classList.add('tabhide');
+  document.getElementById('bAdd').classList.toggle('fabhide', empty || !PUBLIC);
+  document.querySelectorAll('[data-ch]').forEach((e) => e.classList.toggle('chhide', e.dataset.ch !== CH.k));
 }
 function setTab(k) {
   if (k !== TAB) { TAB = k; lsSet('dn-tab', k); render(); }
@@ -1752,10 +1822,10 @@ function setTab(k) {
 }
 
 // ---------- 📝 лента записей ----------
-const ENT = { n: 30, key: '', view: lsGet('dn-entview') === 'list' ? 'list' : 'tiles' };
+const ENT = { n: 12, key: '', view: lsGet('dn-entview') === 'list' ? 'list' : 'tiles' };
 function renderEntries(list) {
   const box = document.getElementById('entList'), more = document.getElementById('entMore'); box.replaceChildren(); more.replaceChildren();
-  const key = JSON.stringify([F.from, F.to, F.range, F.rmin, F.rmax, [...F.moods], F.kind, F.q]); if (key !== ENT.key) { ENT.key = key; ENT.n = 30; }
+  const key = JSON.stringify([F.from, F.to, F.range, F.rmin, F.rmax, [...F.moods], F.kind, F.q]); if (key !== ENT.key) { ENT.key = key; ENT.n = 12; }
   const all = list.slice().sort((a, b) => d3.descending(a.date, b.date));
   box.classList.toggle('tiles', ENT.view === 'tiles');
   entView.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x.dataset.v === ENT.view); x.onclick = () => { ENT.view = x.dataset.v; lsSet('dn-entview', ENT.view); renderEntries(DAYS.filter(match)); }; });
@@ -1812,7 +1882,7 @@ function render() {
   document.getElementById('welcome').classList.toggle('hide', !empty);
   applyTabs();
   if (empty) { kpis.replaceChildren(); return; }
-  renderKpis(list); markFilters();
+  renderKpis(list); markFilters(); buildChSeg();
   renderHeat(list); renderCompare(); renderCalendar(); renderWeeks(list); renderMonths(list); renderSport(list); renderMoods(list); renderWeekday(list); renderThemes(list); renderWords(list); renderInsights(list); renderEntries(list);
   if (dayIsOpen()) renderDayPage();
   if (!DP.booted && DAYS.length) { DP.booted = true; openFromHash(); }
@@ -1922,6 +1992,7 @@ function openEditor(date) {
   edDate.value = date || TODAY; edDate.max = TODAY;
   edText.value = d?.text || ''; edEmoji.value = d && !ED_EMOJI.includes(d.emoji) ? d.emoji : '';
   edTitle.textContent = d ? `${L('Изменить запись', 'Змінити запис', 'Edit entry')} · ${fdate(d.t)}` : NEW_TITLE();
+  edAiBox.classList.add('hide'); edAiUndo.classList.add('hide'); AI.undo = null;
   edDel.classList.toggle('hide', !d); edDel.textContent = L('Удалить', 'Видалити', 'Delete'); edPhotoBtn.textContent = PHOTO_BTN();
   paintEd(); paintThumbs(); paintEdLists(); if (!ed.open) ed.showModal();
 }
@@ -2190,7 +2261,7 @@ function applyTexts() {
   } else {
     document.getElementById('foot').textContent = `Собрано ${DATA.built} из файлов папки «дневник». Картинки дня, отмеченные ✱ в заметках, поставил Claude. Работает без интернета.`;
   }
-  edPhotoBtn.textContent = PHOTO_BTN(); buildTabs(); addInfoBtns();
+  edPhotoBtn.textContent = PHOTO_BTN(); buildTabs(); addInfoBtns(); v4Texts();
   fToggle.textContent = filters.classList.contains('open') ? L('✕ Скрыть фильтры', '✕ Сховати фільтри', '✕ Hide filters') : L(...ST.fMoreBtn);
 }
 fToggle.onclick = () => { filters.classList.toggle('open'); applyTexts(); };
@@ -2202,6 +2273,182 @@ langSeg.querySelectorAll('button').forEach((b) => (b.onclick = () => {
   if (PUBLIC) renderBanners();
 }));
 themeSel.onchange = () => { THEME = themeSel.value; lsSet('dn-theme', THEME); applyTheme(); render(); };
+
+// ======================================================================
+// ✨ v4: удобная запись, графики одной карточкой, оформление, «Структурировать»
+// ======================================================================
+function filtersActive() { return F.quick !== 'all' || !!F.q || F.rmin > 1 || F.rmax < 10 || F.moods.size > 0 || F.kind !== 'all'; }
+
+// ---------- графики: одна карточка с переключателем ----------
+const CH_LIST = [['weeks', '📊', 'Недели', 'Тижні', 'Weeks'], ['months', '🗓️', 'Месяцы', 'Місяці', 'Months'], ['sport', '🏃', 'Спорт и учёба', 'Спорт і навчання', 'Sport and study'], ['moods', '🎭', 'Настроения', 'Настрої', 'Moods'], ['wd', '📆', 'Дни недели', 'Дні тижня', 'Weekdays']];
+const CH = { k: (() => { const v = lsGet('dn-chart'); return CH_LIST.some((x) => x[0] === v) ? v : 'weeks'; })() };
+function buildChSeg() {
+  const seg = document.getElementById('chSeg');
+  seg.replaceChildren(...CH_LIST.map(([k, ic, ...n]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ic + ' ' + L(...n); b.classList.toggle('on', k === CH.k); b.onclick = () => { if (CH.k === k) return; CH.k = k; lsSet('dn-chart', k); render(); }; return b; }));
+}
+
+// ---------- тап по дню: прочитать или изменить ----------
+const dmenu = document.createElement('div'); dmenu.className = 'dmenu hide'; dmenu.setAttribute('role', 'menu'); document.body.append(dmenu);
+function closeDayMenu() { dmenu.classList.add('hide'); }
+function dayMenu(ev, d, list) {
+  ev.stopPropagation(); hideTip(); setTimeout(hideTip, 0);
+  if (!PUBLIC || DEMO) { openDay(d, list); return; }
+  const mk = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = (e) => { e.stopPropagation(); closeDayMenu(); fn(); }; return b; };
+  const head = document.createElement('div'); head.className = 'dmh'; head.textContent = `${firstEmoji(d.emoji) || MOOD_EMOJI[d.mood] || '📅'} ${longDate(d.date)}${d.rate != null ? ' · ' + d.rate + '/10' : ''}`;
+  dmenu.replaceChildren(head, mk(L('📖 Прочитать', '📖 Прочитати', '📖 Read'), () => openDay(d, list)), mk(L('✏️ Изменить', '✏️ Змінити', '✏️ Edit'), () => openEditor(d.date)));
+  dmenu.classList.remove('hide');
+  const r = ev.currentTarget.getBoundingClientRect(), mw = dmenu.offsetWidth, mh = dmenu.offsetHeight;
+  let x = r.left + r.width / 2 - mw / 2, y = r.bottom + 6;
+  x = Math.max(8, Math.min(x, innerWidth - mw - 8)); if (y + mh > innerHeight - 70) y = r.top - mh - 6;
+  dmenu.style.left = x + scrollX + 'px'; dmenu.style.top = y + scrollY + 'px';
+}
+document.addEventListener('click', (e) => { if (!dmenu.contains(e.target)) closeDayMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDayMenu(); });
+addEventListener('scroll', closeDayMenu, { passive: true });
+
+// ---------- кнопка ＋: прячется, когда листаешь вниз ----------
+(function fab() {
+  let last = scrollY, t;
+  addEventListener('scroll', () => {
+    const b = document.getElementById('bAdd'); if (!b) return;
+    const y = scrollY; if (Math.abs(y - last) < 6) return;
+    b.classList.toggle('away', y > last && y > 120); last = y;
+    clearTimeout(t); t = setTimeout(() => b.classList.remove('away'), 900);
+  }, { passive: true });
+})();
+
+// ---------- 🎨 оформление ----------
+const ACCENTS = [['', 'как у разделов', 'як у розділів', 'per section'], ['#8b7cf6'], ['#1f9e8f'], ['#3b7dd8'], ['#d0517a'], ['#c98418'], ['#3a9a5a'], ['#e0604d']];
+const HEADS = [['', '—'], ['g1', 'linear-gradient(120deg,#8b7cf6,#d0517a)'], ['g2', 'linear-gradient(120deg,#1f9e8f,#3b7dd8)'], ['g3', 'linear-gradient(120deg,#c98418,#e0604d)'], ['g4', 'linear-gradient(120deg,#20243a,#3b4a7a)']];
+const CAL_BLOCKS = [['calendar', '📅', 'Календарь', 'Календар', 'Calendar'], ['otd', '🕰️', 'В этот день', 'Цього дня', 'On this day'], ['heat', '🟩', 'Год одной полосой', 'Рік однією смугою', 'Year in one strip']];
+const LOOK = {
+  acc: lsGet('dn-accent') || '', head: lsGet('dn-head') || '', img: lsGet('dn-headimg') || '',
+  ord: (() => { try { const o = JSON.parse(lsGet('dn-calorder') || 'null'); return Array.isArray(o) && o.length === 3 && CAL_BLOCKS.every(([k]) => o.includes(k)) ? o : CAL_BLOCKS.map((x) => x[0]); } catch (e) { return CAL_BLOCKS.map((x) => x[0]); } })(),
+};
+function applyLook() {
+  const root = document.documentElement;
+  if (LOOK.acc) { root.style.setProperty('--sec', LOOK.acc); root.classList.add('acc'); } else { root.style.removeProperty('--sec'); root.classList.remove('acc'); }
+  const hd = document.querySelector('header'); const g = HEADS.find((h) => h[0] === LOOK.head);
+  hd.classList.toggle('hero', !!(LOOK.img || (g && g[0])));
+  hd.style.backgroundImage = LOOK.img ? `linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url("${LOOK.img}")` : g && g[0] ? g[1] : '';
+  LOOK.ord.forEach((k, i) => { const el = document.getElementById(k); if (el) el.style.order = String(i + 1); });
+}
+function renderLook() {
+  document.getElementById('lookH').textContent = L('🎨 Оформление', '🎨 Оформлення', '🎨 Appearance');
+  document.getElementById('lookAccL').textContent = L('Цвет акцента', 'Колір акценту', 'Accent color');
+  document.getElementById('lookHeadL').textContent = L('Шапка', 'Шапка', 'Header');
+  document.getElementById('lookOrdL').textContent = L('Порядок блоков в календаре', 'Порядок блоків у календарі', 'Block order on the calendar tab');
+  const acc = document.getElementById('lookAcc'); acc.replaceChildren();
+  ACCENTS.forEach(([c, ...n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'swb' + (LOOK.acc === c ? ' on' : ''); if (c) { b.style.background = c; b.title = c; } else { b.textContent = L(...n); b.classList.add('txt'); } b.onclick = () => { LOOK.acc = c; lsSet('dn-accent', c); applyLook(); renderLook(); }; acc.append(b); });
+  const own = document.createElement('label'); own.className = 'swb own' + (LOOK.acc && !ACCENTS.some((a) => a[0] === LOOK.acc) ? ' on' : ''); own.title = L('Свой цвет', 'Свій колір', 'Your own color');
+  const ci = document.createElement('input'); ci.type = 'color'; ci.value = LOOK.acc || '#8b7cf6'; ci.oninput = () => { LOOK.acc = ci.value; lsSet('dn-accent', ci.value); applyLook(); }; ci.onchange = renderLook; own.append('🎨', ci); acc.append(own);
+  const hd = document.getElementById('lookHead'); hd.replaceChildren();
+  HEADS.forEach(([k, g]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'swb wide' + (!LOOK.img && LOOK.head === k ? ' on' : ''); if (k) b.style.background = g; else { b.textContent = L('без фона', 'без фону', 'none'); b.classList.add('txt'); } b.onclick = () => { LOOK.head = k; LOOK.img = ''; lsSet('dn-head', k); lsSet('dn-headimg', ''); applyLook(); renderLook(); }; hd.append(b); });
+  const ib = document.createElement('button'); ib.type = 'button'; ib.className = 'swb wide txt' + (LOOK.img ? ' on' : ''); ib.textContent = L('🖼️ своя картинка', '🖼️ своя картинка', '🖼️ your picture'); ib.onclick = () => document.getElementById('lookImg').click(); hd.append(ib);
+  const ord = document.getElementById('lookOrd'); ord.replaceChildren();
+  LOOK.ord.forEach((k, i) => {
+    const def = CAL_BLOCKS.find((x) => x[0] === k); const row = document.createElement('div'); row.className = 'ordr';
+    const t = document.createElement('span'); t.textContent = def[1] + ' ' + L(...def.slice(2));
+    const mv = (dir, lbl) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = lbl; b.disabled = (dir < 0 && i === 0) || (dir > 0 && i === LOOK.ord.length - 1); b.onclick = () => { const o = LOOK.ord.slice(); [o[i], o[i + dir]] = [o[i + dir], o[i]]; LOOK.ord = o; lsSet('dn-calorder', JSON.stringify(o)); applyLook(); renderLook(); }; return b; };
+    row.append(t, mv(-1, '▲'), mv(1, '▼')); ord.append(row);
+  });
+}
+document.getElementById('lookImg').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const url = await shrinkPhoto(f, 1400, 0.7); LOOK.img = url; lsSet('dn-headimg', url); if (lsGet('dn-headimg') !== url) { toast(L('Картинка слишком большая для браузера', 'Картинка завелика для браузера', 'The picture is too big for the browser')); LOOK.img = ''; } applyLook(); renderLook(); }
+  catch (err) { toast(L('Не получилось открыть картинку', 'Не вдалося відкрити картинку', 'Couldn’t open the picture')); }
+};
+
+// ---------- ✨ «Структурировать»: свой ключ Gemini или через любой чат ----------
+const AI = { key: lsGet('dn-aikey') || '', undo: null };
+const AI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];
+function aiPrompt(raw) {
+  const moods = MOODS.filter((m) => m !== 'Другое').join(', ');
+  return `Ты помогаешь вести личный дневник. Ниже сырой текст одного дня: надиктованный или набросанный как попало.
+Сделай из него аккуратную запись от первого лица на том же языке, что и текст. Сохрани голос автора, его слова и детали, ничего не выдумывай и сильно не сокращай.
+Раздели на короткие абзацы. Где уместно, начни абзац с подзаголовка жирным, например **Что порадовало.**, **Что тянет вниз.**, **Мысли.** Перечисления оформи строками, начинающимися с «- ».
+Отдельно заполни поля, только если они явно следуют из текста, иначе null:
+rate — оценка дня 1–10, если автор её назвал; mood — одно из: ${moods}; emoji — один смайлик, лучше всего описывающий день; sport и study — баллы 0–5, если из текста понятно, был ли спорт и учёба.
+Верни только JSON без пояснений: {"text": "...", "rate": null, "mood": null, "emoji": null, "sport": null, "study": null}
+
+Текст дня:
+${raw}`;
+}
+function aiParse(str) {
+  const m = String(str).match(/\{[\s\S]*\}/); if (!m) throw new Error('no json');
+  const j = JSON.parse(m[0]); if (typeof j.text !== 'string' || !j.text.trim()) throw new Error('no text');
+  const num = (v, a, b) => { const n = Math.round(Number(v)); return v == null || isNaN(n) || n < a || n > b ? null : n; };
+  return { text: j.text.trim(), rate: num(j.rate, 1, 10), mood: MOODS.includes(j.mood) ? j.mood : null, emoji: typeof j.emoji === 'string' && j.emoji.trim() ? firstEmoji(j.emoji.trim()) : null, sport: num(j.sport, 0, 5), study: num(j.study, 0, 5) };
+}
+function aiApply(r) {
+  AI.undo = { text: edText.value, rate: ED.rate, mood: ED.mood, emoji: ED.emoji, sport: ED.sport, study: ED.study };
+  edText.value = r.text;
+  if (ED.rate == null && r.rate != null) ED.rate = r.rate;
+  if (!ED.mood && r.mood) ED.mood = r.mood;
+  if (!ED.emoji && (r.emoji || r.mood)) ED.emoji = r.emoji || MOOD_EMOJI[r.mood];
+  if (ED.sport == null && r.sport != null) ED.sport = r.sport;
+  if (ED.study == null && r.study != null) ED.study = r.study;
+  paintEd(); edAiUndo.classList.remove('hide'); edAiBox.classList.add('hide');
+  toast(L('Готово. Не нравится — поправь руками или верни как было', 'Готово. Не подобається — виправ вручну або поверни як було', 'Done. Edit it by hand or undo if you don’t like it'));
+}
+async function aiCall(raw) {
+  let lastErr;
+  for (const model of AI_MODELS) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(AI.key)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: aiPrompt(raw) }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4 } }),
+    });
+    if (r.status === 404) { lastErr = new Error('model'); continue; }
+    if (!r.ok) { const e = new Error('http'); e.status = r.status; throw e; }
+    const j = await r.json(); const t = j?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    return aiParse(t);
+  }
+  throw lastErr || new Error('model');
+}
+function aiManual(raw) {
+  const box = edAiBox; box.replaceChildren(); box.classList.remove('hide');
+  const p = document.createElement('p'); p.className = 'sub'; p.style.margin = '0 0 8px';
+  p.textContent = AI.key ? L('Не получилось через Gemini. Можно через любой чат:', 'Не вийшло через Gemini. Можна через будь-який чат:', 'Gemini didn’t work. You can use any chat instead:') : L('Ключа Gemini нет (добавить можно в «Ещё»). Можно через любой чат: скопируй запрос, вставь в ChatGPT, Claude или Gemini, а ответ вставь сюда.', 'Ключа Gemini немає (додати можна в «Ще»). Можна через будь-який чат: скопіюй запит, встав у ChatGPT, Claude або Gemini, а відповідь встав сюди.', 'No Gemini key (add one under “More”). Or use any chat: copy the request, paste it into ChatGPT, Claude or Gemini, then paste the answer here.');
+  const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn'; cp.textContent = L('📋 Скопировать запрос', '📋 Скопіювати запит', '📋 Copy the request');
+  cp.onclick = async () => { const q = aiPrompt(raw); try { await navigator.clipboard.writeText(q); toast(L('Скопировано', 'Скопійовано', 'Copied')); } catch (e) { ta.value = q; ta.select(); toast(L('Выдели текст в поле и скопируй', 'Виділи текст у полі й скопіюй', 'Select the text in the box and copy it')); } };
+  const ta = document.createElement('textarea'); ta.rows = 4; ta.placeholder = L('Вставь сюда ответ чата', 'Встав сюди відповідь чату', 'Paste the chat’s answer here'); ta.style.marginTop = '8px';
+  const ap = document.createElement('button'); ap.type = 'button'; ap.className = 'btn primary'; ap.textContent = L('Применить ответ', 'Застосувати відповідь', 'Apply the answer');
+  const err = document.createElement('div'); err.className = 'aierr';
+  ap.onclick = () => { try { aiApply(aiParse(ta.value)); } catch (e) { err.textContent = L('Не нашёл в ответе нужный формат. Скопируй ответ целиком, вместе с { }.', 'Не знайшов у відповіді потрібний формат. Скопіюй відповідь повністю, разом із { }.', 'Couldn’t find the expected format. Copy the whole answer, including { }.'); } };
+  ta.oninput = () => (err.textContent = '');
+  const row = document.createElement('div'); row.className = 'actions'; row.style.marginTop = '8px'; row.append(ap);
+  box.append(p, cp, ta, row, err);
+}
+edAi.onclick = async () => {
+  const raw = edText.value.trim();
+  if (!raw) { toast(L('Сначала напиши или вставь текст дня', 'Спочатку напиши або встав текст дня', 'Write or paste the day’s text first')); edText.focus(); return; }
+  if (!AI.key) { aiManual(raw); return; }
+  const old = edAi.textContent; edAi.textContent = L('⏳ Структурирую…', '⏳ Структурую…', '⏳ Structuring…'); edAi.disabled = true;
+  try { aiApply(await aiCall(raw)); }
+  catch (e) {
+    toast(e.status === 400 || e.status === 403 ? L('Gemini не принял ключ — проверь его в «Ещё»', 'Gemini не прийняв ключ — перевір його в «Ще»', 'Gemini rejected the key — check it under “More”') : e.status === 429 ? L('Лимит Gemini на сейчас исчерпан, попробуй позже', 'Ліміт Gemini наразі вичерпано, спробуй пізніше', 'Gemini’s limit is used up for now, try later') : L('Не получилось через Gemini', 'Не вийшло через Gemini', 'Gemini didn’t work'));
+    aiManual(raw);
+  } finally { edAi.textContent = old; edAi.disabled = false; }
+};
+edAiUndo.onclick = () => { if (!AI.undo) return; edText.value = AI.undo.text; Object.assign(ED, { rate: AI.undo.rate, mood: AI.undo.mood, emoji: AI.undo.emoji, sport: AI.undo.sport, study: AI.undo.study }); AI.undo = null; paintEd(); edAiUndo.classList.add('hide'); };
+function renderAiCard() {
+  document.getElementById('aiH').textContent = L('✨ Кнопка «Структурировать»', '✨ Кнопка «Структурувати»', '✨ The “Structure” button');
+  document.getElementById('aiSub').innerHTML = '';
+  const sub = document.getElementById('aiSub');
+  sub.append(L('В окне записи можно написать текст как попало (или вставить из заметок, Телеграма) и нажать «✨ Структурировать»: текст разобьётся на абзацы, а оценка и настроение подставятся, если ты их назвал. Для этого нужен бесплатный ключ Gemini: ', 'У вікні запису можна написати текст як завгодно (або вставити з нотаток, Телеграму) і натиснути «✨ Структурувати»: текст розіб’ється на абзаци, а оцінка й настрій підставляться, якщо ти їх назвав. Для цього потрібен безкоштовний ключ Gemini: ', 'In the entry window you can type freely (or paste from notes or Telegram) and press “✨ Structure”: the text gets split into paragraphs, and the score and mood are filled in if you mentioned them. This needs a free Gemini key: '));
+  const a = document.createElement('a'); a.href = 'https://aistudio.google.com/apikey'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'aistudio.google.com/apikey'; sub.append(a);
+  sub.append(L('. Ключ хранится только в этом браузере. Текст уходит в Google только в момент нажатия кнопки. Без ключа кнопка тоже работает: через копирование запроса в любой чат.', '. Ключ зберігається лише в цьому браузері. Текст іде в Google лише в момент натискання кнопки. Без ключа кнопка теж працює: через копіювання запиту в будь-який чат.', '. The key stays only in this browser. The text goes to Google only when you press the button. Without a key the button still works by copying a request into any chat.'));
+  aiKey.placeholder = L('Вставь ключ Gemini', 'Встав ключ Gemini', 'Paste your Gemini key'); aiKey.value = AI.key;
+  aiSave.textContent = L('Сохранить ключ', 'Зберегти ключ', 'Save key'); aiDel.textContent = L('Убрать', 'Прибрати', 'Remove'); aiDel.classList.toggle('hide', !AI.key);
+  document.getElementById('aiState').textContent = AI.key ? L('✓ Ключ сохранён', '✓ Ключ збережено', '✓ Key saved') : L('Ключа пока нет', 'Ключа поки немає', 'No key yet');
+}
+aiSave.onclick = () => { const v = aiKey.value.trim(); if (!v) { toast(L('Вставь ключ в поле', 'Встав ключ у поле', 'Paste the key into the field')); return; } AI.key = v; lsSet('dn-aikey', v); renderAiCard(); toast(L('Ключ сохранён', 'Ключ збережено', 'Key saved')); };
+aiDel.onclick = () => { AI.key = ''; lsSet('dn-aikey', ''); renderAiCard(); };
+function v4Texts() {
+  const b = document.getElementById('bAdd'); const t = L('Записать день', 'Записати день', 'Log a day'); b.title = t; b.setAttribute('aria-label', t);
+  edAi.textContent = L('✨ Структурировать', '✨ Структурувати', '✨ Structure'); edAiUndo.textContent = L('↶ Вернуть как было', '↶ Повернути як було', '↶ Undo');
+  renderLook(); renderAiCard(); applyLook();
+}
 
 // ---------- запуск ----------
 if (PUBLIC) {
